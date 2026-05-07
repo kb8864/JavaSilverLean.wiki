@@ -43,10 +43,56 @@ public class Main {
 </details>
 
 
-> [!TIP]
-> 戻り値」の2つの扱い方
-> ①String val = s.getValue();
-> 現実の動き： 自販機のボタンを押して、出てきたジュース（戻り値）を、自分のカバン（変数 val）にしっかりしまった状態。
-> 
-> ②戻り値を受け取らない。s.getValue();
-> 現実の動き： 自販機のボタンを押した。ガコン！とジュース（戻り値）は確実に出てきた。でも、そのまま取り出し口に放置して立ち去った状態
+コンパイルエラーが発生するのは、**Mainクラスの4行目**です。
+
+```java
+String val = s.setValue("hello");
+```
+
+理由は、`setValue()` メソッドの戻り値が `void` だからです。
+
+`Sample` クラスでは、`setValue()` はこう定義されています。
+
+```java
+public void setValue(String value) {
+    this.value = value;
+}
+```
+
+`void` は「戻り値がない」という意味です。
+つまり、`s.setValue("hello")` は値を返しません。
+
+そのため、
+
+```java
+String val = s.setValue("hello");
+```
+
+のように、戻り値を `String` 型の変数 `val` に代入することはできません。
+
+正しく書くなら、こうです。
+
+```java
+s.setValue("hello");
+String val = s.getValue();
+System.out.println(val);
+```
+
+この場合の流れは、
+
+```java
+s.setValue("hello");   // 値をセットする
+String val = s.getValue(); // 値を取得する
+System.out.println(val);   // hello と表示
+```
+
+となります。
+
+ちなみに、5行目の
+
+```java
+s.getValue();
+```
+
+自体はコンパイルエラーではありません。
+`getValue()` は `String` を返しますが、その戻り値を使わずに捨てているだけなので、文法上はOKです。
