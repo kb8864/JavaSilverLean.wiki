@@ -1,0 +1,1 @@
+[【初心者向け】Java Silver 合格ガイド/勉強方法](https://it-biz.online/java/java-silver-guide/)
